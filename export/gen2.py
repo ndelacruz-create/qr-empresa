@@ -244,7 +244,22 @@ site_css = ('/* AC Hotel Punta Cana · landing */\n' + '\n'.join(faces) + '\n' +
             '.v-d{display:none}\n'
             '@media (min-width: ' + str(BREAK) + 'px){.v-m{display:none}.v-d{display:block}}\n'
             '@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}\n'
-            ':focus-visible{outline:2px solid #1C1C1C;outline-offset:2px}\n')
+            ':focus-visible{outline:2px solid #1C1C1C;outline-offset:2px}\n' +
+            # botón «volver a la portada» con chispas al presionar
+            '.ac-top{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:50;width:52px;height:52px;padding:0;'
+            'border:1px solid #B8892B;border-radius:50%;background:#1C1C1C;color:#FBF8F4;display:grid;place-items:center;cursor:pointer;'
+            'box-shadow:0 4px 14px rgba(28,28,28,.28);opacity:0;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease;'
+            '-webkit-tap-highlight-color:transparent}\n'
+            '.ac-top.is-on{opacity:1;transform:none}\n'
+            '.ac-top.is-on:active{transform:scale(.9)}\n'
+            '.ac-top svg{position:relative;z-index:1;pointer-events:none}\n'
+            '.ac-top .sp{position:absolute;left:50%;top:50%;width:2px;height:10px;margin:-5px 0 0 -1px;border-radius:1px;background:#D4AF5A;'
+            'opacity:0;pointer-events:none;transform:rotate(var(--a)) translateY(-26px)}\n'
+            '.ac-top.is-spark .sp{animation:acSpark .55s ease-out}\n'
+            '@keyframes acSpark{0%{opacity:1;transform:rotate(var(--a)) translateY(-26px) scaleY(1)}'
+            '100%{opacity:0;transform:rotate(var(--a)) translateY(-46px) scaleY(.3)}}\n'
+            '@media (min-width: ' + str(BREAK) + 'px){.ac-top{right:28px;bottom:28px;width:56px;height:56px}}\n'
+            '@media (prefers-reduced-motion: reduce){.ac-top{transition:none}.ac-top .sp{display:none}}\n')
 open(OUT + '/assets/css/site.css', 'w', encoding='utf-8').write(site_css)
 
 # ---------- HTML ----------
@@ -336,7 +351,11 @@ for n, u in DEST.items():
     _os.makedirs(OUT + '/ir/' + n, exist_ok=True)
     open(OUT + '/ir/' + n + '/index.html', 'w', encoding='utf-8').write(IR_PAGE.format(u=_h.escape(u, quote=True)))
 print('salidas:', sorted(DEST))
-open(OUT + '/index.html', 'w', encoding='utf-8').write(head + html + '\n</body>\n</html>\n')
+TOP_BTN = ('<button type="button" class="ac-top" data-to-top aria-label="Volver a la portada" hidden>'
+           + ''.join('<span class="sp" aria-hidden="true" style="--a:%ddeg"></span>' % a for a in range(0, 360, 45))
+           + '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>')
+open(OUT + '/index.html', 'w', encoding='utf-8').write(head + html + '\n' + TOP_BTN + '\n</body>\n</html>\n')
 for a, b in [('app2.js', 'assets/js/app.js'), ('ir.js', 'assets/js/ir.js'), ('vercel.json', 'vercel.json'), ('gitignore.txt', '.gitignore'), ('README2.md', 'README.md')]:
     shutil.copy(S + '/export/' + a, OUT + '/' + b)
 print('ok', len(html))

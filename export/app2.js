@@ -140,4 +140,38 @@
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('.v-m, .v-d'), setup);
+
+  // Botón «volver a la portada»: aparece después de bajar una pantalla; chispas al presionar.
+  var topBtn = document.querySelector('[data-to-top]');
+  if (topBtn) {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var shown = false;
+    var check = function () {
+      var on = (window.pageYOffset || document.documentElement.scrollTop) > window.innerHeight * 0.9;
+      if (on === shown) return;
+      shown = on;
+      if (on) {
+        topBtn.hidden = false;
+        requestAnimationFrame(function () { requestAnimationFrame(function () { topBtn.classList.add('is-on'); }); });
+      } else {
+        topBtn.classList.remove('is-on');
+        topBtn.hidden = true;
+      }
+    };
+    var spark = function () {
+      if (reduce) return;
+      topBtn.classList.remove('is-spark');
+      void topBtn.offsetWidth;
+      topBtn.classList.add('is-spark');
+    };
+    topBtn.addEventListener('pointerdown', spark);
+    topBtn.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') spark(); });
+    topBtn.addEventListener('animationend', function () { topBtn.classList.remove('is-spark'); });
+    topBtn.addEventListener('click', function () {
+      try { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    });
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    check();
+  }
 })();
