@@ -168,6 +168,8 @@ right = right.replace('<div style="margin-top: 14px; font-family: var(--font-dis
 assert 'text-align: left; border' in left and 'letter-spacing: 0.12em' in left and 'minmax(0, 1fr); gap: 6px' in left
 d = (d[:map_a] + '<div style="margin-top: 44px; display: grid; grid-template-columns: 540px minmax(0, 1fr); column-gap: 56px; align-items: start">\n'
      '<div style="display: flex; flex-direction: column">\n' + left + '</div>\n<div style="display: flex; flex-direction: column">\n' + right + '</div>\n</div>\n</section>')
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); from tabs_up import tabs_up
+d = tabs_up(d)
 s = s[:i] + d + s[j:]
 rep('display: flex; flex-direction: column; padding: 0 0 28px">', 'display: flex; flex-direction: column; padding: 0 0 72px">')
 
