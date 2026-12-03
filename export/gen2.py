@@ -183,7 +183,9 @@ BLOB = {'cd3223e51e4f9c01af4b9797a88786f6': ('hero-hotel.jpg', 'portada-hotel', 
         'f209d0c0a8820090a35eacb573d327b8': ('real-taco.jpg', 'taco-tuesday', 720),
         '081193769b9b95f9a3ecaf052210c4d9': ('real-buffet.jpg', 'last-sunday', 720),
         '6b812dc5cb012d29bd35564342d6c71d': ('especiales-vino.jpg', 'especiales', 720),
-        '0599d89ecfb27a3c4c5cdca812bc909a': ('business-desayuno.jpg', 'business-point', 1100)}
+        '0599d89ecfb27a3c4c5cdca812bc909a': ('business-desayuno.jpg', 'business-point', 1100),
+        'e418fc15ed42e944dfefc13e391e96e1': ('business-desayuno-2.jpg', 'business-point-2', 1100),
+        '59ff04f57988ab046ec7357c967c3aec': ('arbol-detalle.jpg', 'nochebuena-arbol-2', 900)}
 used = set(re.findall(r'/_blob/([0-9a-f]+)', html))
 assert used <= set(BLOB), used - set(BLOB)
 for bid in used:
