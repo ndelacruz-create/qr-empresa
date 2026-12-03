@@ -246,11 +246,20 @@ site_css = ('/* AC Hotel Punta Cana · landing */\n' + '\n'.join(faces) + '\n' +
             '@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}\n'
             ':focus-visible{outline:2px solid #1C1C1C;outline-offset:2px}\n' +
             # botón «volver a la portada» con chispas al presionar
-            '.ac-top{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:50;width:52px;height:52px;padding:0;'
-            'border:1px solid #B8892B;border-radius:50%;background:#1C1C1C;color:#FBF8F4;display:grid;place-items:center;cursor:pointer;'
-            'box-shadow:0 4px 14px rgba(28,28,28,.28);opacity:0;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease;'
+            '.ac-top{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:50;--s:52px;width:var(--s);height:var(--s);padding:0;box-sizing:border-box;'
+            'border:1px solid #B8892B;border-radius:999px;background:#1C1C1C;color:#FBF8F4;display:grid;place-items:center;cursor:pointer;'
+            'box-shadow:0 4px 14px rgba(28,28,28,.28);opacity:0;transform-origin:50% 100%;'
             '-webkit-tap-highlight-color:transparent}\n'
-            '.ac-top.is-on{opacity:1;transform:none}\n'
+            '.ac-top.is-on{opacity:1;transform:none;animation:acTubeIn .8s cubic-bezier(.3,.7,.3,1) backwards}\n'
+            '.ac-top.is-on svg{animation:acArrowIn .8s ease-out backwards}\n'
+            # sale de la esquina como un tubo delgado, se estira y luego se abre en círculo
+            '@keyframes acTubeIn{0%{opacity:0;width:8px;height:8px;transform:translate(20px,44px)}'
+            '15%{opacity:1}'
+            '45%{width:10px;height:calc(var(--s) * 1.55);transform:none}'
+            '62%{width:10px;height:var(--s)}'
+            '82%{width:calc(var(--s) * 1.1);height:calc(var(--s) * .94)}'
+            '100%{opacity:1;width:var(--s);height:var(--s)}}\n'
+            '@keyframes acArrowIn{0%,72%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}\n'
             '.ac-top.is-on:active{transform:scale(.9)}\n'
             '.ac-top svg{position:relative;z-index:1;pointer-events:none}\n'
             '.ac-top .sp{position:absolute;left:50%;top:50%;width:2px;height:10px;margin:-5px 0 0 -1px;border-radius:1px;background:#D4AF5A;'
@@ -258,8 +267,8 @@ site_css = ('/* AC Hotel Punta Cana · landing */\n' + '\n'.join(faces) + '\n' +
             '.ac-top.is-spark .sp{animation:acSpark .55s ease-out}\n'
             '@keyframes acSpark{0%{opacity:1;transform:rotate(var(--a)) translateY(-26px) scaleY(1)}'
             '100%{opacity:0;transform:rotate(var(--a)) translateY(-46px) scaleY(.3)}}\n'
-            '@media (min-width: ' + str(BREAK) + 'px){.ac-top{right:28px;bottom:28px;width:56px;height:56px}}\n'
-            '@media (prefers-reduced-motion: reduce){.ac-top{transition:none}.ac-top .sp{display:none}}\n')
+            '@media (min-width: ' + str(BREAK) + 'px){.ac-top{right:28px;bottom:28px;--s:56px}}\n'
+            '@media (prefers-reduced-motion: reduce){.ac-top.is-on,.ac-top.is-on svg{animation:none}.ac-top .sp{display:none}}\n')
 open(OUT + '/assets/css/site.css', 'w', encoding='utf-8').write(site_css)
 
 # ---------- HTML ----------
