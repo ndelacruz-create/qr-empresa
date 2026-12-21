@@ -47,6 +47,8 @@
 
     // Eventos con fecha: se ocultan al día siguiente
     $all('[data-until]', root).forEach(function (el) { if (left(el.getAttribute('data-until')) < 0) el.style.display = 'none'; });
+    // Y otros aparecen solo desde su fecha (por ejemplo, un precio que cambia)
+    $all('[data-from]', root).forEach(function (el) { if (left(el.getAttribute('data-from')) > 0) el.style.display = 'none'; });
     var temporada = byId('temporada');
     if (temporada) {
       var quedan = $all('[data-until]', temporada).filter(function (el) { return el.style.display !== 'none'; });
